@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.sample
+
+# Generated local Git/SSH workspace state.
+.gitconfig
+.gitconfig.identities/
+.gitignore_global
+.ssh/
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db
+*.swp
+*~
