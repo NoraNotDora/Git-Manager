@@ -10,6 +10,12 @@ $EDITOR .env
 bash scripts/setup-git-workspace.sh --env .env --target /path/to/repo
 ```
 
+For HTTPS pushes with a token stored in ignored `.env`:
+
+```bash
+bash scripts/push-with-env-token.sh --env .env --target /path/to/repo
+```
+
 On Windows CMD:
 
 ```bat
@@ -25,6 +31,7 @@ Default mode is `simple`, which only configures the target repository. Use `mult
 - `SKILL.md`: concise runtime instructions for future agents.
 - `.env.sample`: supported configuration variables.
 - `scripts/setup-git-workspace.sh`: Unix/macOS/Linux/Git Bash setup.
+- `scripts/push-with-env-token.sh`: one-shot HTTPS push using `GITHUB_TOKEN` from ignored `.env`.
 - `scripts/setup-git-workspace.bat`: Windows CMD setup.
 - `SKILL-v2.md`: historical draft kept for comparison.
 

@@ -15,6 +15,7 @@ compatibility:
 1. 先审计，不直接写共享 `~/.gitconfig` 或 `~/.ssh/config`。
 2. 若可访问本 skill 目录，优先使用脚本，不手写重复配置：
    - Unix/macOS/Linux/Git Bash: `bash scripts/setup-git-workspace.sh --env .env --target <repo>`
+   - HTTPS token push: `bash scripts/push-with-env-token.sh --env .env --target <repo>`
    - Windows CMD: `scripts\setup-git-workspace.bat --env .env --target <repo>`
 3. 让用户或你复制 `.env.sample` 为 `.env`，只填需要的变量。不要提交 `.env`。
 
@@ -42,6 +43,7 @@ GWM_GIT_USER_EMAIL="you@example.com"
 ```env
 GWM_MODE=simple
 GWM_AUTH_MODE=https
+GWM_PUSH_USERNAME=
 GWM_REMOTE_URL=
 GWM_OVERWRITE_REMOTE=false
 ```
@@ -98,6 +100,12 @@ HTTPS auth 默认优先：
 ```bash
 gh auth login
 git -C <repo> remote set-url origin https://github.com/USER/REPO.git
+```
+
+如果 HTTPS push 报 `Permission ... denied to <wrong-user>`，这是认证凭据账号错了，不是 `user.name` 错了。不要把 token 写入 remote URL；优先重新 `gh auth login`，或用临时 helper：
+
+```bash
+bash scripts/push-with-env-token.sh --env .env --target <repo>
 ```
 
 SSH remote 只在需要 SSH alias 时使用：
