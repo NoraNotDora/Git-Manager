@@ -33,7 +33,6 @@ Default mode is `simple`, which only configures the target repository. Use `mult
 - `scripts/setup-git-workspace.sh`: Unix/macOS/Linux/Git Bash setup.
 - `scripts/push-with-env-token.sh`: one-shot HTTPS push using `GITHUB_TOKEN` from ignored `.env`.
 - `scripts/setup-git-workspace.bat`: Windows CMD setup.
-- `SKILL-v2.md`: historical draft kept for comparison.
 
 ## Publishing Notes
 
