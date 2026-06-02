@@ -17,6 +17,7 @@ compatibility:
    - Unix/macOS/Linux/Git Bash: `bash scripts/setup-git-workspace.sh --env .env --target <repo>`
    - HTTPS token push: `bash scripts/push-with-env-token.sh --env .env --target <repo>`
    - Windows CMD: `scripts\setup-git-workspace.bat --env .env --target <repo>`
+   - Windows PowerShell token push: `powershell -ExecutionPolicy Bypass -File .\scripts\push-with-env-token.ps1 -EnvFile .env -Target <repo>`
 3. 让用户或你复制 `.env.sample` 为 `.env`，只填需要的变量。不要提交 `.env`。
 
 ## Mode Selection
@@ -44,6 +45,8 @@ GWM_GIT_USER_EMAIL="you@example.com"
 GWM_MODE=simple
 GWM_AUTH_MODE=https
 GWM_PUSH_USERNAME=
+GWM_HTTP_PROXY=
+GWM_HTTPS_PROXY=
 GWM_REMOTE_URL=
 GWM_OVERWRITE_REMOTE=false
 ```
@@ -107,6 +110,15 @@ git -C <repo> remote set-url origin https://github.com/USER/REPO.git
 ```bash
 bash scripts/push-with-env-token.sh --env .env --target <repo>
 ```
+
+Windows PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\push-with-env-token.ps1 -EnvFile .env -Target <repo>
+```
+
+如果 `.env` 中没有 `GITHUB_TOKEN`，必须明确提醒用户填写 GitHub token，而不是继续执行会卡住的 `git push`。token 需要有目标仓库的 push 权限。
+如果 Windows 的系统 Git proxy 指向过期端口，先查当前代理端口，再用 `-HttpProxy` / `-HttpsProxy` 或 `.env` 中的 `GWM_HTTP_PROXY` / `GWM_HTTPS_PROXY` 覆盖，不要直接修改全局 Git 配置。
 
 SSH remote 只在需要 SSH alias 时使用：
 

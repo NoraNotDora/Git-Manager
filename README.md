@@ -24,6 +24,21 @@ notepad .env
 scripts\setup-git-workspace.bat --env .env --target C:\path\to\repo
 ```
 
+On Windows PowerShell, use the native token push helper:
+
+```powershell
+copy .env.sample .env
+notepad .env
+powershell -ExecutionPolicy Bypass -File .\scripts\push-with-env-token.ps1 -EnvFile .env -Target C:\path\to\repo
+```
+
+If `GITHUB_TOKEN` is empty, the script stops immediately and asks you to fill it instead of letting `git push` hang on an invisible credential prompt.
+If system Git points to a stale proxy, pass the current proxy explicitly:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\push-with-env-token.ps1 -EnvFile .env -Target C:\path\to\repo -HttpProxy http://127.0.0.1:7890 -HttpsProxy http://127.0.0.1:7890
+```
+
 Default mode is `simple`, which only configures the target repository. Use `multi-identity` for `includeIf` author switching, and `shared-server` for isolated workspace `.gitconfig` / `.ssh/config`.
 
 ## Files
@@ -33,6 +48,7 @@ Default mode is `simple`, which only configures the target repository. Use `mult
 - `scripts/setup-git-workspace.sh`: Unix/macOS/Linux/Git Bash setup.
 - `scripts/push-with-env-token.sh`: one-shot HTTPS push using `GITHUB_TOKEN` from ignored `.env`.
 - `scripts/setup-git-workspace.bat`: Windows CMD setup.
+- `scripts/push-with-env-token.ps1`: Windows PowerShell HTTPS push using `GITHUB_TOKEN` from ignored `.env`.
 
 ## Publishing Notes
 
