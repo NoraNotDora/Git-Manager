@@ -10,6 +10,24 @@ $EDITOR .env
 bash scripts/setup-git-workspace.sh --env .env --target /path/to/repo
 ```
 
+For a temporary author/committer identity in only the current terminal:
+
+```bash
+source scripts/use-temp-identity.sh "Your Name" "you@example.com"
+```
+
+To clear it:
+
+```bash
+source scripts/use-temp-identity.sh --clear
+```
+
+If your shell workflow cannot use `source`, print shell exports and evaluate them:
+
+```bash
+eval "$(scripts/use-temp-identity.sh --print "Your Name" "you@example.com")"
+```
+
 For HTTPS pushes with a token stored in ignored `.env`:
 
 ```bash
@@ -46,6 +64,7 @@ Default mode is `simple`, which only configures the target repository. Use `mult
 - `SKILL.md`: concise runtime instructions for future agents.
 - `.env.sample`: supported configuration variables.
 - `scripts/setup-git-workspace.sh`: Unix/macOS/Linux/Git Bash setup.
+- `scripts/use-temp-identity.sh`: current-terminal temporary Git author/committer identity.
 - `scripts/push-with-env-token.sh`: one-shot HTTPS push using `GITHUB_TOKEN` from ignored `.env`.
 - `scripts/setup-git-workspace.bat`: Windows CMD setup.
 - `scripts/push-with-env-token.ps1`: Windows PowerShell HTTPS push using `GITHUB_TOKEN` from ignored `.env`.

@@ -15,6 +15,7 @@ compatibility:
 1. 先审计，不直接写共享 `~/.gitconfig` 或 `~/.ssh/config`。
 2. 若可访问本 skill 目录，优先使用脚本，不手写重复配置：
    - Unix/macOS/Linux/Git Bash: `bash scripts/setup-git-workspace.sh --env .env --target <repo>`
+   - 当前终端临时 identity: `source scripts/use-temp-identity.sh "Your Name" "you@example.com"`
    - HTTPS token push: `bash scripts/push-with-env-token.sh --env .env --target <repo>`
    - Windows CMD: `scripts\setup-git-workspace.bat --env .env --target <repo>`
    - Windows PowerShell token push: `powershell -ExecutionPolicy Bypass -File .\scripts\push-with-env-token.ps1 -EnvFile .env -Target <repo>`
@@ -119,6 +120,31 @@ powershell -ExecutionPolicy Bypass -File .\scripts\push-with-env-token.ps1 -EnvF
 
 如果 `.env` 中没有 `GITHUB_TOKEN`，必须明确提醒用户填写 GitHub token，而不是继续执行会卡住的 `git push`。token 需要有目标仓库的 push 权限。
 如果 Windows 的系统 Git proxy 指向过期端口，先查当前代理端口，再用 `-HttpProxy` / `-HttpsProxy` 或 `.env` 中的 `GWM_HTTP_PROXY` / `GWM_HTTPS_PROXY` 覆盖，不要直接修改全局 Git 配置。
+
+Current-terminal temporary identity:
+
+```bash
+source scripts/use-temp-identity.sh "Your Name" "you@example.com"
+```
+
+这只设置当前 shell 的环境变量：
+
+- `GIT_AUTHOR_NAME`
+- `GIT_AUTHOR_EMAIL`
+- `GIT_COMMITTER_NAME`
+- `GIT_COMMITTER_EMAIL`
+
+不会写入 `~/.gitconfig` 或 repo `.git/config`，不会影响其他终端。清理时使用：
+
+```bash
+source scripts/use-temp-identity.sh --clear
+```
+
+如果不能使用 `source`，可用：
+
+```bash
+eval "$(scripts/use-temp-identity.sh --print "Your Name" "you@example.com")"
+```
 
 SSH remote 只在需要 SSH alias 时使用：
 
